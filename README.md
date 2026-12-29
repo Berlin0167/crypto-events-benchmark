@@ -2,6 +2,7 @@
 
 **20,000 crypto news events** extracted from Russian-language media and Telegram channels, with event type,
 tone, impact score, ticker binding and price reaction (CAR) for listed coins.
+**Kaggle mirror:** https://www.kaggle.com/datasets/fxcrypto24555/crypto-news-events-benchmark
 
 Built by [MediaReport / crypto data layer](https://manara.bi) — a pipeline that reads ~930k crypto
 documents, clusters them into events and enriches each event with an LLM layer (single prompt per event).
