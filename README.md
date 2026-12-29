@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="150" alt="MANARA logo"></p>
+
 # MANARA — Crypto News Events Benchmark (RU media & Telegram, 2024–2026)
 
 **20,000 crypto news events** extracted from Russian-language media and Telegram channels, with event type,
