@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Berlin0167/crypto-events-benchmark/schema/crypto_event.schema.json",
+  "title": "Crypto news event",
+  "description": "One clustered crypto news event from Russian-language media and Telegram channels.",
+  "type": "object",
+  "required": ["event_id", "first_seen_at", "last_seen_at", "event_type", "n_docs", "tone", "tone_score", "impact_score", "title_best", "summary_en"],
+  "properties": {
+    "event_id": {"type": "integer", "description": "Event id in the source DB; joins event_impact_20k.csv.gz"},
+    "first_seen_at": {"type": "string", "format": "date-time", "description": "First publication of the event (UTC+05:00)"},
+    "last_seen_at": {"type": "string", "format": "date-time", "description": "Last publication of the event (UTC+05:00)"},
+    "event_type": {
+      "type": "string",
+      "enum": ["regulation", "adoption", "digest", "price_move", "trading", "product", "mining", "listing",
+               "other", "hack", "token_sale", "funding", "forecast", "scam", "sanctions", "partnership"]
+    },
+    "coins": {"type": "string", "description": "Ticker symbols separated by ';' (e.g. BTC;ETH); may be empty"},
+    "n_docs": {"type": "integer", "minimum": 1, "description": "Cluster size: number of documents reporting the event"},
+    "tone": {"type": "string", "enum": ["positive", "neutral", "negative"]},
+    "tone_score": {"type": "integer", "minimum": -100, "maximum": 100},
+    "impact_score": {"type": "integer", "minimum": 0, "maximum": 100, "description": "Expected market impact"},
+    "title_best": {"type": "string", "description": "Headline of the most representative document (Russian, original)"},
+    "summary_en": {"type": "string", "description": "Our English summary of the event (paraphrase, not an article translation)"}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Berlin0167/crypto-events-benchmark/schema/event_impact.schema.json",
+  "title": "Event price reaction (CAR)",
+  "description": "Return and cumulative abnormal return of a coin on the day of the event and the following days. Percent, market model: car = ret - beta * mkt.",
+  "type": "object",
+  "required": ["event_id", "symbol", "event_day"],
+  "properties": {
+    "event_id": {"type": "integer", "description": "Event id (joins crypto_events_sample_20k.csv.gz)"},
+    "symbol": {"type": "string", "description": "Coin ticker inside the event"},
+    "event_day": {"type": "string", "format": "date", "description": "Event day (UTC)"},
+    "ret_1d": {"type": ["number", "null"], "description": "Coin return on day 0, %"},
+    "mkt_1d": {"type": ["number", "null"], "description": "Market (equal-weight) return on day 0, %"},
+    "car_1d": {"type": ["number", "null"], "description": "Abnormal return on day 0, %"},
+    "car_3d": {"type": ["number", "null"], "description": "Cumulative abnormal return days 0..2, %"},
+    "car_7d": {"type": ["number", "null"], "description": "Cumulative abnormal return days 0..6, %"}
+  }
+}
